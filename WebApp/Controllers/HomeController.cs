@@ -1,0 +1,23 @@
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace WebApp.Controllers
+{
+    public class HomeController : Controller
+    {
+        //action methods son public methods that return IActionResult como por ejemplo ViewResult, JsonResult, ContentResult, etc
+        //estan relacionados con la logica de negocio y la logica de presentacion
+        public IActionResult Index()
+        {
+
+            return View();
+        }
+        //public string Index()
+        //{
+        //    return "Hello from HomeController Index action method";
+        //}
+        public string Add()
+        {
+            return "Hello from HomeController Index action method2";
+        }
+    }
+}

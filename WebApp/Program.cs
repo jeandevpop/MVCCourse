@@ -8,29 +8,23 @@ using static System.Net.Mime.MediaTypeNames;
 using static System.Net.WebRequestMethods;
 
 var builder = WebApplication.CreateBuilder(args);
+//dependency injection
+builder.Services.AddControllersWithViews();
+//builder.Services.AddControllers();
 var app = builder.Build();
+
+//adding routing and the controller router
+app.UseRouting();
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
 
 app.MapGet("/", (HttpContext context) =>
 {
 
-    //var username = context.Request.Form["username"];
-    //var password = context.Request.Form["password"];
 
-    //if (username != "frank" || password != "password")
-    //{
-    //    return;
-    //}
-    var html = @$"
-<! doctype html>
-<html>
-<head><title>miniHTML</title></head>
-<body>
-<h1>Simple Framework</h1>
-<br/>
-Welcome to our simple framework(
-</body>
-</html>";
-    WriteHtml(context, html);
 
 
 
@@ -44,9 +38,4 @@ Welcome to our simple framework(
 
 app.Run();
 
-void WriteHtml(HttpContext context, string html)
-{
-    context.Response.ContentType= MediaTypeNames.Text.Html;
-    context.Response.ContentLength= Encoding.UTF8.GetByteCount(html);
-    context.Response.WriteAsync(html);
-}
+
