@@ -13,12 +13,14 @@ var app = builder.Build();
 app.MapGet("/", (HttpContext context) =>
 {
 
-    var username = context.Request.Form["username"];
-    var password = context.Request.Form["password"];
+    //var username = context.Request.Form["username"];
+    //var password = context.Request.Form["password"];
 
-    if (username == "frank" && password == "password")
-    {
-var html = @$"
+    //if (username != "frank" || password != "password")
+    //{
+    //    return;
+    //}
+    var html = @$"
 <! doctype html>
 <html>
 <head><title>miniHTML</title></head>
@@ -28,19 +30,13 @@ var html = @$"
 Welcome to our simple framework(
 </body>
 </html>";
-        WriteHtml(context, html);
-    }
-    else
-    {
+    WriteHtml(context, html);
 
 
 
-    }
 
-        
-    
 
-    
+
 
 
     //WriteHtml(context, html);
