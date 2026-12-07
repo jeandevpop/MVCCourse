@@ -21,20 +21,12 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 
-app.MapGet("/", (HttpContext context) =>
-{
+//app.MapGet("/", (HttpContext context) =>
+//{
 
 
-
-
-
-
-
-
-
-
-    //WriteHtml(context, html);
-});
+//    //WriteHtml(context, html);
+//});
 
 app.Run();
 

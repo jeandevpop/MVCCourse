@@ -15,9 +15,10 @@ namespace WebApp.Controllers
         //{
         //    return "Hello from HomeController Index action method";
         //}
-        public string Add()
+        public IActionResult Add()
         {
-            return "Hello from HomeController Index action method2";
+            //return "Hello from HomeController Index action metho?d2";
+            return View();
         }
     }
 }

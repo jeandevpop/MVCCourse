@@ -12,5 +12,9 @@ namespace WebApp.Controllers
         {
             return View( );
         }
+        public IActionResult Add(int id)
+        {
+            return View();
+        }
     }
 }
