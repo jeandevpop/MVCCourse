@@ -15,6 +15,7 @@ var app = builder.Build();
 
 //adding routing and the controller router
 app.UseRouting();
+app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
