@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using WebApp.Models;
 
 namespace WebApp.Controllers
 {
@@ -8,9 +9,17 @@ namespace WebApp.Controllers
         {
             return View();
         }
-        public IActionResult Edit(int id)
+        public IActionResult Edit(int? id)
+
         {
-            return View( );
+            var category = new Category { CategoryId = id.HasValue ? id.Value:0};
+
+            if (id.HasValue)
+            {
+                return View(category);
+            }
+            else
+                return new ContentResult { Content = "null" };
         }
         public IActionResult Add(int id)
         {
