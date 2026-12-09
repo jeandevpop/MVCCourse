@@ -48,9 +48,12 @@
     <td>                   
                         @*podemos generar links de esta manera explicita razer expresion pero tambien con taghelpers*@
 
-                        <a asp-controller="Categories" asp-action="Edit" asp-route="@category.CategoryId" class="btn btn-warning btn-sm">
-            Editar
-        </a>
+<a asp-controller="Categories"
+   asp-action="Edit"
+   asp-route-id="@category.CategoryId"
+   class="btn btn-warning btn-sm">
+    Editar
+</a>            
 
         <button class="btn btn-danger btn-sm">
             Eliminar
