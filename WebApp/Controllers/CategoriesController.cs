@@ -10,10 +10,13 @@ namespace WebApp.Controllers
             var categories = CategoryRepository.GetCategories();
             return View(categories);
         }
-        public IActionResult Edit(int? id)
+
+        //action method to edit a category with a given id, if the id is null then we will return a content result with the message "null" and databiding to the view will be done with the model Category
+        public IActionResult Edit([FromRoute] int? id)
 
         {
-            var category = new Category { CategoryId = id.HasValue ? id.Value:0};
+            //var category = new Category { CategoryId = id.HasValue ? id.Value : 0 };
+            var category = CategoryRepository.GetCategoryById(id.HasValue ? id.Value : 0);
 
             if (id.HasValue)
             {

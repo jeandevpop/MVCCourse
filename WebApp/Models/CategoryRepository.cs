@@ -1,6 +1,6 @@
 ﻿namespace WebApp.Models
 {
-    public  static class CategoryRepository
+    public static class CategoryRepository
     {
         private static List<Category> _categories = new List<Category>
 {
@@ -56,11 +56,32 @@
 
         public static void AddCategory(Category category)
         {
-            var maxId=_categories.Max(c => c.CategoryId);
+            var maxId = _categories.Max(c => c.CategoryId);
             category.CategoryId = maxId;
             _categories.Add(category);
         }
         public static List<Category> GetCategories() => _categories;
+
+        public static Category? GetCategoryById(int id) => _categories.FirstOrDefault(c => c.CategoryId == id);
+
+        public static void UpdateCategory(Category category)
+        {
+            var existingCategory = _categories.FirstOrDefault(c => c.CategoryId == category.CategoryId);
+            if (existingCategory != null)
+            {
+                existingCategory.Name = category.Name;
+                existingCategory.Description = category.Description;
+            }
+        }
+
+        public static void DeleteCategory(int id)
+        {
+            var categoryToDelete = _categories.FirstOrDefault(c => c.CategoryId == id);
+            if (categoryToDelete != null)
+            {
+                _categories.Remove(categoryToDelete);
+            }
+        }
 
 
     }

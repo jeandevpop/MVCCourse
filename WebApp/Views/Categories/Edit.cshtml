@@ -4,11 +4,95 @@
 <!--hay que usar estos statements para importar los modelos que queremos usar y donde estan tambien-->
 
 
-          <h3>Category @Model.CategoryId</h3>
+          <h3>Category a modificar: @Model.Name (ID: @Model.CategoryId)</h3>
 
-   
-                    @*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+
 @{
+    ViewData["Title"] = "Editar categoría";
 }
+
+<div class="row justify-content-center mt-4">
+
+    <div class="col-md-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header bg-warning">
+                <h3>Editar categoría</h3>
+            </div>
+
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Modifica la información de la categoría seleccionada.
+                </p>
+
+                <form asp-controller="Categories"
+                      asp-action="Edit"
+                      method="post">
+
+                    <div class="mb-3">
+
+                        <label asp-for="CategoryId" class="form-label">
+                            ID de categoría
+                        </label>
+
+                        <input asp-for="CategoryId"
+                               class="form-control"
+                               readonly />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="Name" class="form-label">
+                            Nombre de la categoría
+                        </label>
+
+                        <input asp-for="Name"
+                               class="form-control"
+                               required />
+
+                        <span asp-validation-for="Name"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="Description" class="form-label">
+                            Descripción
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control"
+                                  rows="4"
+                                  required></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <hr />
+
+                    <button type="submit" class="btn btn-success">
+                        Guardar cambios
+                    </button>
+
+                    <a asp-controller="Categories"
+                       asp-action="Index"
+                       class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
