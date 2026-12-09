@@ -53,9 +53,12 @@
                 Editar
             </a>            
 
-        <button class="btn btn-danger btn-sm">
+        <a  asp-controller="Categories"
+                 asp-action="Delete"
+                 asp-route-id="@category.CategoryId"
+                 class="btn btn-danger btn-sm">
             Eliminar
-        </button>
+        </a>
     </td>
 </tr>
             }

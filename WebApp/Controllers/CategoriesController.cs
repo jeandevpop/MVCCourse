@@ -27,6 +27,9 @@ namespace WebApp.Controllers
             else
                 return new ContentResult { Content = "null" };
         }
+        // action method to add a new category, if the id is null then we will return a content result with the message "null" and databiding to the view will be done with the model Category
+        // hhtp post method to add a new category, if the model state is valid then we will add the category to the repository and redirect to the index action method, otherwise we will return the view with the model
+
         [HttpPost]
         public IActionResult Edit(Category category)
         {
@@ -58,6 +61,20 @@ namespace WebApp.Controllers
         {
 
             return View();
+        }
+        //action method to delete a category with a given id, if the id is null then we will return a content result with the message "null" and databiding to the view will be done with the model Category
+        //[HttpPost]
+        public IActionResult Delete(int? id)
+        {
+            if (id.HasValue)
+            {
+                CategoryRepository.DeleteCategory(id.Value);
+                return RedirectToAction("Index");
+            }
+            else
+            {
+                return new ContentResult { Content = "null" };
+            }
         }
     }
 }
