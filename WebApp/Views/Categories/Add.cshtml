@@ -1,8 +1,79 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@using WebApp.Models
+
+
+
+
+@model Category
+
 @{
+    ViewData["Title"] = "Agregar categoría";
 }
 
-@ViewData["Title"] = "Editar categoría";
-<h1>Agregar categoría</h1>
+<div class="row justify-content-center mt-4">
+
+    <div class="col-md-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header bg-dark text-white">
+                <h3>Agregar categoría</h3>
+            </div>
+
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Completa la información de la nueva categoría.
+                </p>
+
+                <form asp-controller="Home"
+                      asp-action="Adda"
+                      method="post">
+
+                    <div class="mb-3">
+
+                        <label asp-for="Name" class="form-label">
+                            Nombre de la categoría
+                        </label>
+
+                        <input asp-for="Name"
+                               class="form-control"
+                               placeholder="Ej. Computadoras"
+                               required />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="Description" class="form-label">
+                            Descripción
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Introduce una descripción..."
+                                  required></textarea>
+
+                    </div>
+
+                    <hr />
+
+                    <button type="submit" class="btn btn-success">
+                        Guardar categoría
+                    </button>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
