@@ -18,15 +18,45 @@ namespace WebApp.Controllers
             //var category = new Category { CategoryId = id.HasValue ? id.Value : 0 };
             var category = CategoryRepository.GetCategoryById(id.HasValue ? id.Value : 0);
 
+
             if (id.HasValue)
             {
+                //CategoryRepository.UpdateCategory(category);
                 return View(category);
             }
             else
                 return new ContentResult { Content = "null" };
         }
-        public IActionResult Add(int id)
+        [HttpPost]
+        public IActionResult Edit(Category category)
         {
+            if (ModelState.IsValid)
+            {
+                CategoryRepository.UpdateCategory(category);
+                return RedirectToAction("Index");
+            }
+            else
+            {
+                return View(category);
+            }
+        }
+
+        [HttpPost]
+        public IActionResult Add(Category category)
+        {
+            if (ModelState.IsValid)
+            {
+                CategoryRepository.AddCategory(category);
+                return RedirectToAction("Index");
+            }
+            else
+            {
+                return View(category);
+            }
+        }
+        public IActionResult Add(int? id)
+        {
+
             return View();
         }
     }

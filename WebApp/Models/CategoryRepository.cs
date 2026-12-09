@@ -57,7 +57,7 @@
         public static void AddCategory(Category category)
         {
             var maxId = _categories.Max(c => c.CategoryId);
-            category.CategoryId = maxId;
+            category.CategoryId = maxId + 1;
             _categories.Add(category);
         }
         public static List<Category> GetCategories() => _categories;
@@ -72,6 +72,7 @@
                 existingCategory.Name = category.Name;
                 existingCategory.Description = category.Description;
             }
+
         }
 
         public static void DeleteCategory(int id)
